@@ -5,7 +5,8 @@ Official website development project for **Aozora Japanese Restaurant**, a famil
 This is an ongoing, real-world software engineering project focused on designing, developing, deploying, and maintaining the restaurant's website and future digital services.
 
 **Development Started:** August 2026  
-**Current Version:** 1.x — Static Website  
+**Previous Version:** 1.x — Static Website  
+**Current Version:** 2.01 — Modern Frontend
 **Status:** Deployed for testing and development  
 **Developers:** Nirmal Moktan and Binita Shrestha  
 **Hosting:** Cloudflare Pages
@@ -14,7 +15,7 @@ This is an ongoing, real-world software engineering project focused on designing
 
 **https://aozora-restaurant.pages.dev/**
 
-The current website is deployed for development and testing. The official customer launch is planned after the next major redesign.
+The current website is deployed for development and testing. The next version (V3) launch is planned after the next major redesign: online table reservation.
 
 ---
 
@@ -23,6 +24,7 @@ The current website is deployed for development and testing. The official custom
 The first version of Aozora's website was developed using HTML5, CSS3, and JavaScript.
 
 It establishes the restaurant's online presence and serves as the foundation for future full-stack development.
+
 
 ### Features
 
@@ -40,7 +42,7 @@ It establishes the restaurant's online presence and serves as the foundation for
 
 ## Screenshots
 
-The following screenshots document the original HTML/CSS website before migration to the modern full-stack architecture.
+The following screenshots document the original HTML/CSS website before migration to Next.js frontend architecture.
 
 ### Desktop Homepage
 
@@ -58,17 +60,96 @@ These screenshots are preserved to document the website's development history an
 
 ---
 
+## Version 2 — Modern Frontend (Current)
+
+Version 2 rebuilds the Aozora website using **Next.js**, **React**, **TypeScript**, and **Tailwind CSS**, exported as a fast, optimized static site on Cloudflare Pages.
+
+It replaces the static menu image overlays with structured TypeScript data, reusable UI components, and optimized media for faster mobile loading.
+
+### Features
+
+- Component-based architecture with reusable homepage (`HeroBanner`, `AboutUs`, `ContactUs`) and navigation (`SiteHeader`) components.
+- Smooth-scroll anchor navigation for About and Contact sections.
+- Structured, category-based digital menu (`menuItems.ts`) covering 11 food and drink categories with 60 plus dish names, descriptions, and pricing.
+- Bulk-optimized `.webp` food photography with transparency for significantly faster mobile load times.
+- Mobile-first responsive layout built with Tailwind CSS.
+- Static site export (`output: "export"`) for zero-cost, high-speed global delivery on Cloudflare Pages.
+
+### Screenshots (Version 2)
+
+#### Desktop Homepage
+
+![Aozora Restaurant V2 Desktop Homepage](docs/screenshots/v2/desktop-home.png)
+
+#### Mobile Homepage
+
+![Aozora Restaurant V2 Mobile Homepage](docs/screenshots/v2/mobile-home.png)
+
+#### Digital Menu Desktop
+
+![Aozora Restaurant V2 Digital Menu](docs/screenshots/v2/desktop-menu.png)
+
+#### Digital Menu Mobile
+
+![Aozora Restaurant V2 Digital Menu](docs/screenshots/v2/mobile-menu.png)
+
+---
+
 ## Technologies Used
 
-### Version 1
+### Version 2 (Current)
 
-- **HTML5** — Website structure and content.
-- **CSS3** — Layout, styling, animations, and responsive design.
-- **JavaScript** — Interactive mobile navigation.
-- **Git** — Source control and version history.
-- **GitHub** — Repository hosting and developer collaboration.
-- **Cloudflare Pages** — Website hosting and automated deployment.
-- **Visual Studio Code** — Development environment.
+- **Next.js (App Router)** — React framework and static site generation (`output: "export"`).
+- **React** — Component-based UI architecture.
+- **TypeScript** — Type-safe data models and component props.
+- **Tailwind CSS** — Utility-first responsive styling.
+- **Sharp** — Image optimization pipeline for `.webp` conversion.
+- **Git & GitHub** — Source control, feature branches, and collaborative workflow.
+- **Cloudflare Pages** — Static hosting and automated CI/CD deployments.
+
+### Version 1 (Legacy)
+
+- **HTML5**, **CSS3**, and **JavaScript** — Initial static website structure, styling, and mobile navigation.
+
+---
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/binita-shrestha/aozora-restaurant.git
+cd aozora-restaurant/web
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000 in your browser.
+
+### Production Build
+
+To verify that the application builds successfully:
+
+```bash
+npm run build
+```
 
 ## Project Structure
 
@@ -76,71 +157,26 @@ These screenshots are preserved to document the website's development history an
 Aozora/
 ├── docs/
 │   └── screenshots/
-│       └── v1/
-│           ├── desktop-home.png
-│           ├── mobile-home.png
-│           └── desktop-menu.png
-├── img/
-│   └── Restaurant images and menu photographs
-├── index.html
-├── menu.html
-├── styles.css
-├── script.js
+│       ├── v1/
+│       └── v2/
+├── web/
+│   ├── public/
+│   │   ├── fonts/               # Local Agrave Pro font files
+│   │   └── images/              # Logo and optimized .webp food photography
+│   ├── src/
+│   │   ├── app/                 # Next.js App Router pages (/, /menu)
+│   │   ├── components/
+│   │   │   ├── homepage/        # HeroBanner, AboutUs, ContactUs
+│   │   │   ├── menupage/        # Menu layout and item card components
+│   │   │   └── SiteHeader.tsx
+│   │   ├── data/
+│   │   │   └── menuItems.ts     # Structured menu catalog
+│   │   └── types/               # TypeScript interfaces
+│   ├── next.config.ts           # Static export configuration
+│   └── package.json
 └── README.md
 ```
-
-## Running Locally
-
-1. Clone the repository from GitHub.
-2. Open the project folder in Visual Studio Code.
-3. Open `index.html` in your web browser.
-4. Navigate to the menu and other sections using the website navigation.
-
-Version 1 does not require package installation, a backend server, or a database.
-
----
-
-## Deployment
-
-Version 1 is hosted on **Cloudflare Pages** and connected to the GitHub repository.
-
-The deployment process follows this workflow:
-
-1. Developers make changes locally.
-2. Changes are committed and pushed to GitHub.
-3. Cloudflare automatically detects changes to the `main` branch.
-4. Cloudflare deploys the updated static website.
-
-The website currently uses a temporary `.pages.dev` domain. A custom restaurant domain will be connected after registration and DNS configuration are complete.
-
----
-
-## Development Roadmap
-
-### Version 2 — Modern Frontend
-
-The next major version will replace the original HTML/CSS website with a modern, mobile-first frontend.
-
-**Planned Technologies:**
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-
-**Planned Features:**
-- Fully responsive restaurant website.
-- Reusable React components.
-- Redesigned homepage and navigation.
-- Category-based digital menu.
-- Searchable menu items.
-- Menu cards displaying dish names, descriptions, and prices.
-- Optional food photography.
-- Improved accessibility and search engine optimization.
-- Automated frontend testing.
-
-The digital menu will use structured data rather than positioning prices over photographs of printed menus.
-
-### Version 3 — Full-Stack Application
+## Version 3 — Full-Stack Application
 
 The following phase will introduce backend functionality, persistent data storage, and restaurant management features.
 
@@ -160,13 +196,13 @@ The following phase will introduce backend functionality, persistent data storag
 - Secure staff authentication.
 - PostgreSQL database integration.
 - Administrative dashboard.
-- Editable menu items, prices, and availability.
+- Editable menu items, prices, and availability via database.
 - Restaurant announcement management.
 - Customer feedback collection.
 - Business analytics and reporting.
 - Automated testing and CI/CD pipelines.
 
-### Future Development
+### Potential Future Development
 
 Potential future functionality includes:
 
